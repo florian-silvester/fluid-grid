@@ -1,0 +1,274 @@
+/*
+==========================================================================
+ 4. LAYOUT
+==========================================================================
+*/
+
+/*------- HEADER & TABS -------*/
+
+.header-tabs-section {
+  display: flex;
+  flex-direction: column;
+  padding-top: 0;
+  background-color: var(--background-default);
+  border-bottom: var(--border-width-standard) solid var(--border-default);
+  width: 100%;
+  box-sizing: border-box;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+}
+
+.tab-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  justify-content: space-between;
+  height: var(--size-header-height);
+  min-width: 0;
+  padding: 0 var(--sizing-default-spacers-spacer-3);
+  box-sizing: border-box;
+}
+
+.tabs-container {
+  display: inline-flex;
+  flex-direction: row;
+  gap: var(--sizing-default-spacers-spacer-1);
+  flex-shrink: 0; /* ADD: Prevent tabs from shrinking */
+}
+
+.tab-button {
+  appearance: none;
+  border: none;
+  margin: 0;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.1s ease-out, color 0.1s ease-out;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--size-input-height);
+  padding: 0 var(--sizing-default-spacers-spacer-2);
+  border-radius: var(--sizing-default-radius-radius-medium);
+  background-color: var(--background-default);
+  font-size: var(--ui-font-size-small);
+  font-weight: var(--ui-font-weight-regular);
+  line-height: var(--ui-line-height-small);
+  letter-spacing: var(--ui-letter-spacing-small);
+  color: var(--text-secondary);
+}
+
+.tab-button:hover:not(.active) {
+  /* No hover effect by design */
+}
+
+.tab-button.active {
+  background-color: var(--background-secondary);
+  font-weight: var(--font-weight-mid);
+  color: var(--text-default);
+}
+
+.tab-button:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring-shadow);
+  position: relative;
+  z-index: 1;
+}
+
+
+/*------- SECTIONS (ACCORDION) -------*/
+
+/* --- General Section Styling --- */
+.main-content {
+  padding-bottom: 96px; 
+  padding-top: 41px; 
+  overflow-y: auto; /* Keep this to allow scrolling, even if scrollbar is hidden */
+  height: 100vh;
+  box-sizing: border-box;
+  scrollbar-width: none; /* Hide scrollbar for Firefox */
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--background-default);
+  width: 100%;
+  box-sizing: border-box;
+  position: relative; /* RE-ADD for pseudo-element positioning */
+  border-top: var(--border-width-standard) solid var(--border-default); /* ADDED standard top border */
+}
+
+.section.section-open {
+  padding-bottom: var(--sizing-default-spacers-spacer-3);
+}
+
+.section.section-open:last-child {
+  /* Removed bottom padding */
+}
+
+/* Library screen sections - crop accordion animations but allow shadows */
+.section.library-section {
+  overflow: hidden;
+}
+
+.section:first-child {
+  border-top: none; /* Ensure first section has no top border */
+}
+
+.section-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  /* titles-container(flexible) | dropdown(auto) */
+  align-items: center;
+  gap: var(--sizing-default-spacers-spacer-2);
+  padding: 0 var(--sizing-default-spacers-spacer-3);
+  height: var(--size-header-height); /* Explicitly set height */
+  min-height: 0; /* Ensure no min-height interference */
+  position: relative; /* Added for absolute positioning of controls */
+  width: 100%; /* ADDED to ensure full width */
+  box-sizing: border-box; /* ADDED to include padding in width calculation */
+  cursor: pointer; /* ADDED to indicate it's clickable */
+  background-color: var(--background-default); /* Explicitly set non-hover background */
+}
+
+.section-header-titles-container {
+  display: flex;
+  align-items: center; /* ADDED to vertically align icon and title */
+  gap: 0; /* ADDED to ensure no gap */
+  flex-grow: 1; /* Allow this container to take up available space */
+  min-width: 0; /* Allow shrinking */
+}
+
+.section-header-chevron {
+  margin-right: 0; /* Ensure no margin if gap isn't enough */
+  color: var(--text-default);
+  flex-shrink: 0; /* Prevent icon from shrinking */
+  transition: transform 0.2s ease-in-out; /* Add transition for smooth rotation */
+  transform: rotate(0deg); /* Default state: points right */
+}
+
+.section-header-chevron.open {
+  transform: rotate(90deg); /* Open state: points down */
+}
+
+.header-controls-group {
+  gap: var(--sizing-default-spacers-spacer-2);
+}
+
+.section-title {
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-mid);
+  font-size: var(--ui-font-size-small);
+  line-height: var(--ui-line-height-small);
+  letter-spacing: var(--ui-letter-spacing-small);
+  color: var(--text-default);
+  flex-grow: 1;
+  outline: none;
+  min-width: 0; /* ADDED to allow shrinking */
+  overflow: hidden; /* ADDED for clean truncation */
+  text-overflow: ellipsis; /* ADDED for clean truncation */
+  white-space: nowrap; /* ADDED for clean truncation */
+}
+
+.section-content {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0 var(--sizing-default-spacers-spacer-3); /* Ensures no top/bottom padding */
+}
+
+/*------- FOOTER -------*/
+
+/* --- Footer --- */
+.footer-fixed {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: var(--background-default);
+  border-top: var(--border-width-standard) solid var(--border-default);
+  z-index: 100;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  overflow: visible; 
+}
+
+.footer-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.footer-top-row {
+  padding-top: var(--sizing-default-spacers-spacer-2);
+  padding-bottom: var(--sizing-default-spacers-spacer-2); 
+  padding-left: var(--sizing-default-spacers-spacer-3);
+  padding-right: var(--sizing-default-spacers-spacer-3);
+  display: flex;
+  flex-direction: column; 
+  align-items: flex-start; 
+  gap: var(--sizing-default-spacers-spacer-2); 
+  align-self: stretch;
+  width: 100%;
+  box-sizing: border-box;
+  border-bottom: var(--border-width-standard) solid var(--border-default); 
+}
+
+.footer-middle-row {
+  padding: var(--sizing-default-spacers-spacer-2) var(--sizing-default-spacers-spacer-3);
+  gap: var(--sizing-default-spacers-spacer-2);
+  width: 100%;
+  box-sizing: border-box;
+  border-top: var(--border-width-standard) solid var(--border-default);
+  position: relative; 
+  overflow: visible; 
+}
+
+.footer-bottom-row {
+  padding-top: var(--sizing-default-spacers-spacer-1);
+  padding-right: var(--sizing-default-spacers-spacer-3);
+  padding-bottom: var(--sizing-default-spacers-spacer-3);
+  padding-left: var(--sizing-default-spacers-spacer-3);
+  justify-content: space-between;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.footer-dropdown-container {
+  flex-grow: 1;
+  margin-right: var(--sizing-default-spacers-spacer-2);
+  display: flex;
+  align-items: center;
+  gap: var(--sizing-default-spacers-spacer-2);
+}
+
+.footer-dropdown {
+  width: 100%;
+  height: var(--size-row-height);
+}
+
+.footer-button-group {
+  display: flex;
+  gap: var(--sizing-default-spacers-spacer-2);
+  flex-shrink: 0;
+  width: 100%; 
+}
+
+.footer-secondary-button-group {
+  width: auto; /* Override to not take full width in the bottom row */
+  flex-shrink: 1; /* Allow this group to shrink if the container is too narrow */
+}
+
+/* Ensure first content row has no top margin */
+.section-content > .control-row-flex:first-child {
+    margin-top: 0;
+  }
+  
+
+
+  

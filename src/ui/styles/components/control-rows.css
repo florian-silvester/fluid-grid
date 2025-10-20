@@ -1,0 +1,265 @@
+/*
+==========================================================================
+ COMPONENTS - CONTROL ROWS
+==========================================================================
+This file contains all control row-related styles organized in a logical hierarchy:
+1. Base Control Row Styles - Core row layout and structure
+2. Control Row Variants - Different types of control rows
+3. Control Labels - Label styling and positioning
+4. Control Elements - Sliders, inputs, and interactive components
+5. Specialized Rows - Font selection, text size, and other specific rows
+6. Layout Utilities - Spacing, alignment, and sizing helpers
+==========================================================================
+*/
+
+/*
+==========================================================================
+ 1. BASE CONTROL ROW STYLES
+==========================================================================
+*/
+
+/* Base control row container */
+.control-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: var(--size-input-height);
+  gap: var(--sizing-default-spacers-spacer-2);
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Control row with no gap between elements */
+.control-row-no-gap {
+  gap: 0;
+}
+
+/* Range slider specific control row */
+.control-row-range-slider {
+  display: flex; 
+  flex-direction: column; 
+  padding-left: var(--sizing-default-spacers-spacer-3);
+  padding-right: var(--sizing-default-spacers-spacer-3);
+  box-sizing: border-box;
+}
+
+/*
+==========================================================================
+ 2. CONTROL ROW VARIANTS
+==========================================================================
+*/
+
+/* Merged slider and input row */
+.control-row-merged-slider-input {
+  gap: var(--sizing-default-spacers-spacer-2);
+}
+
+.control-row-merged-slider-input .control-label {
+  width: 64px;
+  flex-shrink: 0;
+}
+
+.control-row-merged-slider-input .slider-container {
+  flex-grow: 1;
+  flex-basis: 0;
+  flex-shrink: 1;
+}
+
+.control-row-merged-slider-input .input-container-flex-full {
+  flex-grow: 1;
+  flex-basis: 0;
+  flex-shrink: 0;
+}
+
+/* Text size control row */
+.text-size-control-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: var(--size-input-height);
+  gap: var(--sizing-default-spacers-spacer-2);
+  padding: 0;
+}
+
+.text-size-control-left {
+  display: flex;
+  align-items: center;
+  flex-grow: 0;
+  gap: var(--sizing-default-spacers-spacer-2);
+  min-width: 0;
+}
+
+.text-size-control-left .control-label {
+  width: 64px;
+}
+
+.text-size-control-left .slider-container {
+  flex-grow: 1;
+  min-width: 50px;
+}
+
+.text-size-control-right {
+  flex-grow: 1;
+  box-sizing: border-box;
+}
+
+.text-size-control-right .input-container-flex-full {
+  width: 100%;
+  position: relative;
+}
+
+/*
+==========================================================================
+ 3. CONTROL LABELS
+==========================================================================
+*/
+
+/* Standard control label */
+.control-label {
+  font-size: var(--ui-font-size-small);
+  font-weight: var(--ui-font-weight-regular);
+  color: var(--text-default);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Extra small control label */
+.control-label-xsmall {
+  font-size: var(--ui-font-size-xsmall);
+  color: var(--text-inactive);
+  white-space: normal;
+}
+
+/* Control label wrapper */
+.control-label-wrapper {
+  padding: 0 var(--sizing-default-spacers-spacer-2);
+}
+
+/*
+==========================================================================
+ 4. CONTROL ELEMENTS
+==========================================================================
+*/
+
+/* Full width button in control row */
+.control-row .full-width-button {
+  width: 100%;
+  justify-content: center;
+}
+
+/* Toggle item wrapper */
+.toggle-item-wrapper {
+  display: flex;
+  height: 100%;
+  align-items: center;
+}
+
+/*
+==========================================================================
+ 5. SPECIALIZED ROWS
+==========================================================================
+*/
+
+/* Font selection control row */
+.font-selection-control-row {
+  min-height: var(--size-input-height);
+  height: var(--size-input-height);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+}
+
+/* Font section content container */
+.font-section-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sizing-default-spacers-spacer-2);
+}
+
+/* Weight mapping dropdown row */
+.control-row-with-dropdown {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  height: var(--size-row-height);
+  padding: 0 var(--sizing-default-spacers-spacer-3);
+}
+
+/*
+==========================================================================
+ 6. LAYOUT UTILITIES
+==========================================================================
+*/
+
+/* Flex grow utilities for control row elements */
+.control-row-flex-grow {
+  flex-grow: 1;
+}
+
+.control-row-flex-shrink {
+  flex-shrink: 1;
+}
+
+.control-row-flex-no-shrink {
+  flex-shrink: 0;
+}
+
+/* Spacing utilities for control rows */
+.control-row-gap-small {
+  gap: var(--sizing-default-spacers-spacer-1);
+}
+
+.control-row-gap-large {
+  gap: var(--sizing-default-spacers-spacer-3);
+}
+
+/*
+==========================================================================
+ 7. WEIGHT MAPPING SPECIFIC STYLES
+==========================================================================
+*/
+
+.control-row-label-group {
+  display: flex;
+  align-items: center;
+  gap: var(--sizing-default-spacers-spacer-2);
+}
+
+.control-row-arrow {
+  font-size: var(--ui-font-size-small);
+  color: var(--text-secondary);
+}
+
+/* Checkbox row styles */
+.control-row-checkbox {
+  padding: var(--sizing-default-spacers-spacer-2) var(--sizing-default-spacers-spacer-3);
+}
+
+.checkbox-label-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sizing-default-spacers-spacer-2);
+  cursor: pointer;
+  width: 100%;
+}
+
+.checkbox-input {
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.checkbox-label {
+  font-size: var(--ui-font-size-small);
+  color: var(--text-default);
+  flex-grow: 1;
+}
+
+/* Control section container */
+.control-section {
+  margin-bottom: var(--sizing-default-spacers-spacer-3);
+}
+
+.control-rows-container {
+  display: flex;
+  flex-direction: column;
+} 

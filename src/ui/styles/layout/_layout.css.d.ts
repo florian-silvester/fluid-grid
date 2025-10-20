@@ -1,0 +1,30 @@
+declare const styles: {
+  readonly "active": string;
+  readonly "control-row-flex": string;
+  readonly "footer-bottom-row": string;
+  readonly "footer-button-group": string;
+  readonly "footer-dropdown": string;
+  readonly "footer-dropdown-container": string;
+  readonly "footer-fixed": string;
+  readonly "footer-middle-row": string;
+  readonly "footer-row": string;
+  readonly "footer-secondary-button-group": string;
+  readonly "footer-top-row": string;
+  readonly "header-controls-group": string;
+  readonly "header-tabs-section": string;
+  readonly "library-section": string;
+  readonly "main-content": string;
+  readonly "open": string;
+  readonly "section": string;
+  readonly "section-content": string;
+  readonly "section-header": string;
+  readonly "section-header-chevron": string;
+  readonly "section-header-titles-container": string;
+  readonly "section-open": string;
+  readonly "section-title": string;
+  readonly "tab-button": string;
+  readonly "tab-row": string;
+  readonly "tabs-container": string;
+};
+export = styles;
+

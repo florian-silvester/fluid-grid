@@ -1,0 +1,34 @@
+declare const styles: {
+  readonly "checkbox-input": string;
+  readonly "checkbox-label": string;
+  readonly "checkbox-label-row": string;
+  readonly "control-label": string;
+  readonly "control-label-wrapper": string;
+  readonly "control-label-xsmall": string;
+  readonly "control-row": string;
+  readonly "control-row-arrow": string;
+  readonly "control-row-checkbox": string;
+  readonly "control-row-flex-grow": string;
+  readonly "control-row-flex-no-shrink": string;
+  readonly "control-row-flex-shrink": string;
+  readonly "control-row-gap-large": string;
+  readonly "control-row-gap-small": string;
+  readonly "control-row-label-group": string;
+  readonly "control-row-merged-slider-input": string;
+  readonly "control-row-no-gap": string;
+  readonly "control-row-range-slider": string;
+  readonly "control-row-with-dropdown": string;
+  readonly "control-rows-container": string;
+  readonly "control-section": string;
+  readonly "font-section-content": string;
+  readonly "font-selection-control-row": string;
+  readonly "full-width-button": string;
+  readonly "input-container-flex-full": string;
+  readonly "slider-container": string;
+  readonly "text-size-control-left": string;
+  readonly "text-size-control-right": string;
+  readonly "text-size-control-row": string;
+  readonly "toggle-item-wrapper": string;
+};
+export = styles;
+

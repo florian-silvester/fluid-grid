@@ -1,0 +1,40 @@
+{
+  "name": "fluid-grid",
+  "version": "1.0.0",
+  "description": "Fluid Grid - Spacing System Generator for Figma",
+  "scripts": {
+    "update:fonts": "node scripts/fetch-google-fonts.js",
+    "build:tokens": "mkdir -p dist && npx style-dictionary build --config sd.config.json",
+    "build:css": "node scripts/embed-css.js",
+    "build:plugin": "./node_modules/.bin/build-figma-plugin --typecheck --minify",
+    "build": "npm run build:tokens && npm run build:css && npm run build:plugin",
+    "watch:plugin": "./node_modules/.bin/build-figma-plugin --typecheck --watch",
+    "watch": "npm run watch:plugin"
+  },
+  "figma-plugin": {
+    "editorType": [
+      "figma"
+    ],
+    "id": "1489596635708172736",
+    "name": "Fluid Grid",
+    "main": "src/core/main.ts",
+    "ui": "src/ui/ui.tsx"
+  },
+  "devDependencies": {
+    "@create-figma-plugin/build": "^4.0.0-alpha.0",
+    "@create-figma-plugin/tsconfig": "^4.0.0-alpha.0",
+    "@create-figma-plugin/utilities": "^4.0.0-alpha.0",
+    "@preact/preset-vite": "^2.9.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "concurrently": "^8.2.2",
+    "postcss": "^8.5.5",
+    "postcss-import": "^16.1.0",
+    "style-dictionary": "^4.3.3",
+    "typescript": "^5.8.2",
+    "vite": "^5.3.1"
+  },
+  "dependencies": {
+    "preact": "^10.26.4",
+    "zustand": "^4.5.2"
+  }
+}

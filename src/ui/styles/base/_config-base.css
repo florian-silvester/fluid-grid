@@ -1,0 +1,151 @@
+/*
+==========================================================================
+ 1. CONFIG & BASE
+==========================================================================
+*/
+/*------- VARIABLES & BASE STYLES -------*/
+
+
+/* UI Component Styles */
+
+/* --- Foundational Variables --- */
+:root {
+  --sizing-default-radius-radius-large: 13px;
+  --sizing-default-radius-radius-none: 0px;
+  --sizing-default-radius-radius-medium: 5px;
+  --sizing-default-radius-radius-full: 9999px;
+  --sizing-default-spacers-spacer-2: 8px;
+  --sizing-default-spacers-spacer-1: 4px;
+  --sizing-default-spacers-spacer-3: 16px;
+  --sizing-default-spacers-spacer-4: 24px;
+  --sizing-default-spacers-spacer-5: 32px;
+  --sizing-default-spacers-spacer-0: 0px;
+  /* Common UI Font Style (e.g., dropdowns, labels) */
+  --ui-font-size-small: 11px;
+  --ui-font-size-xsmall: 9px;
+  --ui-font-weight-regular: 400; 
+  --ui-line-height-small: 1.45;
+  --ui-letter-spacing-small: 0.005em;
+
+  /* Common UI Sizes */
+  --size-slider-knob: 24px;
+  --size-input-height: 24px;
+  --size-icon-size: 24px;
+  --size-row-height: 32px;
+  --size-header-height: 40px;
+
+  /* Border Width Variables */
+  --border-width-standard: 1px;
+  --border-width-track: 24px;
+
+  /* Font Weight Tokens */
+  --font-weight-normal: 400;
+  --font-weight-mid: 450;
+  --font-weight-strong: 550;
+
+  /* Font Family */
+  --font-family-base: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  /* Font Shorthand */
+  --font-style-ui-small-regular: var(--ui-font-weight-regular) var(--ui-font-size-small)/var(--ui-line-height-small) var(--font-family-base);
+
+  /* Opacity Tokens */
+  --opacity-disabled: 0.3;
+
+  /* New Semantic Light Theme Tokens */
+  --brand-default: #1E1E1E; 
+  --text-default: rgba(0, 0, 0, 0.9);
+  --text-secondary: rgba(0, 0, 0, 0.5);
+  --text-inactive: rgba(0, 0, 0, 0.3);
+  --text-onbrand: #FFFFFF;
+  --border-default: #E6E6E6;
+  --border-track: #d6d6d6;
+  --border-translucent: rgba(0, 0, 0, 0.1); /* UPDATED from hsla(0, 0%, 20%, 0.1) */
+  --background-default: #FFFFFF;
+  --background-secondary: #F5F5F5;
+  --elevation-dropdown-shadow: 0 2px 6px rgba(0, 0, 0, 0.15); /* New Elevation Token */ 
+  --focus-ring-shadow: 0 0 0 var(--border-width-standard) var(--brand-default);
+  /* MODIFIED: Chevron icon to use currentColor for its fill */
+  --icon-chevron-down-light: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24 ' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M9.64645 11.1464C9.84171 10.9512 10.1583 10.9512 10.3536 11.1464L12 12.7929L13.6464 11.1464C13.8417 10.9512 14.1583 10.9512 14.3536 11.1464C14.5488 11.3417 14.5488 11.6583 14.3536 11.8536L12.3536 13.8536C12.1583 14.0488 11.8417 14.0488 11.6464 13.8536L9.64645 11.8536C9.45118 11.6583 9.45118 11.3417 9.64645 11.1464Z' fill='currentColor'/%3E%3C/svg%3E");
+  /* ADDED: Inactive chevron icon with reduced opacity fill */
+  --icon-chevron-down-inactive: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24 ' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M9.64645 11.1464C9.84171 10.9512 10.1583 10.9512 10.3536 11.1464L12 12.7929L13.6464 11.1464C13.8417 10.9512 14.1583 10.9512 14.3536 11.1464C14.5488 11.3417 14.5488 11.6583 14.3536 11.8536L12.3536 13.8536C12.1583 14.0488 11.8417 14.0488 11.6464 13.8536L9.64645 11.8536C9.45118 11.6583 9.45118 11.3417 9.64645 11.1464Z' fill='rgba(0,0,0,0.3)'/%3E%3C/svg%3E");
+  --brand-interactive-overlay: rgba(255, 255, 255, 0.112); /* ADDED for CTA hover */
+
+  /* Tooltip Colors */
+  --tooltip-fill: #1E1E1E;
+  --tooltip-text: #FFFFFF;
+
+  /* Slider Track Fill Color */
+  --track-fill: #D9D9D9; /* NEW */
+
+  /* Slider Dot Color */
+  --slider-dot-color: var(--tooltip-fill); /* NEW */
+}
+
+body.dark-theme {
+  /* New Semantic Dark Theme Tokens */
+  --brand-default: #1E1E1E; 
+  --text-default: rgba(255, 255, 255, 1);
+  --text-secondary: rgba(255, 255, 255, 0.7);
+  --text-inactive: rgba(255, 255, 255, 0.4);
+  --text-onbrand: #ffffff;
+  --border-default: #444444;
+  --border-track:  #545454;
+  --border-translucent: rgba(0, 0, 0, 0.1);
+  --background-default: #2C2C2C;
+  --background-secondary: #383838;
+  --elevation-dropdown-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  /* MODIFIED: Chevron icon to use explicit white fill for better contrast in dark mode */
+  --icon-chevron-down-dark: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M9.64645 11.1464C9.84171 10.9512 10.1583 10.9512 10.3536 11.1464L12 12.7929L13.6464 11.1464C13.8417 10.9512 14.1583 10.9512 14.3536 11.1464C14.5488 11.3417 14.5488 11.6583 14.3536 11.8536L12.3536 13.8536C12.1583 14.0488 11.8417 14.0488 11.6464 13.8536L9.64645 11.8536C9.45118 11.6583 9.45118 11.3417 9.64645 11.1464Z' fill='%23FFFFFF'/%3E%3C/svg%3E");
+  /* ADDED: Inactive chevron icon for dark theme with reduced opacity white fill */
+  --icon-chevron-down-inactive: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24 ' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M9.64645 11.1464C9.84171 10.9512 10.1583 10.9512 10.3536 11.1464L12 12.7929L13.6464 11.1464C13.8417 10.9512 14.1583 10.9512 14.3536 11.1464C14.5488 11.3417 14.5488 11.6583 14.3536 11.8536L12.3536 13.8536C12.1583 14.0488 11.8417 14.0488 11.6464 13.8536L9.64645 11.8536C9.45118 11.6583 9.45118 11.3417 9.64645 11.1464Z' fill='rgba(255,255,255,0.4)'/%3E%3C/svg%3E");
+
+  /* Tooltip Colors (same for dark theme as per request) */
+  --tooltip-fill: #1E1E1E;
+  --tooltip-text: #FFFFFF;
+
+  /* Slider Track Fill Color */
+  --track-fill: #1E1E1E;
+
+  /* Slider Dot Color */
+  --slider-dot-color: var(--tooltip-text); /* NEW */
+
+  /* Existing dark theme overrides will follow */
+  background-color: var(--background-default);
+  color: var(--text-default);
+}
+
+/*------- BODY SCROLLBARS -------*/
+
+/* Universal Scrollbar for body */
+body::-webkit-scrollbar {
+  width: 6px;
+}
+body::-webkit-scrollbar-track {
+  background: transparent;
+}
+body::-webkit-scrollbar-thumb {
+  background-color: var(--border-translucent); /* UPDATED */
+  border-radius: 3px;
+}
+body::-webkit-scrollbar-thumb:hover {
+  background-color: var(--border-translucent); /* UPDATED */
+}
+
+
+/*------- MAIN CONTENT SCROLLBARS -------*/
+
+/* ADDED: Explicit scrollbar styling for .main-content to match body */
+.main-content::-webkit-scrollbar {
+  width: 4px;
+}
+.main-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+.main-content::-webkit-scrollbar-thumb {
+  background-color: var(--border-translucent); /* UPDATED */
+  border-radius: 3px;
+}
+.main-content::-webkit-scrollbar-thumb:hover {
+  background-color: var(--border-translucent); /* UPDATED */
+} 
